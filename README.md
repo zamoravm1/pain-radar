@@ -89,12 +89,10 @@ by hand and marks it "quotes not machine-checked".
 - **Your guide.** Rewrite `references/interview-guide.md` for your market.
 - **Your method.** Fork the repository and change how cards are filled or
   pains are scored.
-- **Share what works and what doesn't.** Open an
-  [issue](https://github.com/zamoravm1/pain-radar/issues) with what you
-  changed and what it moved in a real study. See [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Your data stays private.** When you share an idea or a change with the
-  community, never include real interviews, names or company details. Show
-  it with sample interviews instead.
+- **Grow with the community.** Share your doubts, your improvements and your
+  experiments with other founders in the
+  [community on GitHub](https://github.com/zamoravm1/pain-radar/issues).
+  See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Files
 
