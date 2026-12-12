@@ -92,7 +92,9 @@ by hand and marks it "quotes not machine-checked".
 - **Share what works and what doesn't.** Open an
   [issue](https://github.com/zamoravm1/pain-radar/issues) with what you
   changed and what it moved in a real study. See [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Your data, never.** Share changes with sample interviews only.
+- **Your data stays private.** When you share an idea or a change with the
+  community, never include real interviews, names or company details. Show
+  it with sample interviews instead.
 
 ## Files
 
