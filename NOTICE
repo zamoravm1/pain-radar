@@ -1,8 +1,4 @@
 Pain Radar
 Copyright 2026 Valentina Mendoza Zamora (zamoravm1)
 
-The plugin's structure (method in SKILL.md, a stdlib-only tool that checks every
-quote word for word against its transcript, a study file that grows by batch,
-and a self-contained HTML page) is inspired by Product Weaver
-(https://www.productweaver.com), licensed under the Apache License 2.0.
-No Product Weaver code is included.
+Licensed under the Apache License, Version 2.0. See LICENSE.

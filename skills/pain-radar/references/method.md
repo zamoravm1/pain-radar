@@ -89,7 +89,7 @@ Fill it when the person sees spend or decisions. Facts only, never "how much wou
 
 ## Hypotheses
 
-A hypothesis is a belief we can lose: "B2B marketing teams will pay for actions that get them cited by AI assistants, not for another score." Give it a `kind` (`problem`, `customer`, `payment`, `channel`) and a `kill_if` ("the next 3 budget owners prefer a monitoring-only tool at the same price"). Each interview that touches it records `supports` or `weakens`, with a quote when there is one. Status: `supported` (3+ companies support, few weaken), `weakened` (2+ weaken and as many as support), else `open`.
+A hypothesis is a belief we can lose: "B2B marketing teams will pay for actions that get them cited by AI assistants, not for another score." Give it a `kind` (`problem`, `customer`, `payment`, `channel`) and a `kill_if` ("the next 3 budget owners prefer a monitoring-only tool at the same price"). Each interview that touches it records `supports` or `weakens`, with a quote when there is one. Status: `supported` (3+ companies support, few weaken), `killed` (3+ companies weaken, few support: drop it, and say so in the report), `weakened` (2+ weaken and as many as support), else `open`.
 
 ## Writing pains
 

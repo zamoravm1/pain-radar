@@ -164,4 +164,4 @@ Claude Code, and Python 3.9 or newer.
 
 ---
 
-Apache 2.0. Structure inspired by Product Weaver (Apache 2.0); see NOTICE.
+Apache 2.0. See LICENSE and NOTICE.

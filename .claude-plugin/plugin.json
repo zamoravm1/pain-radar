@@ -1,7 +1,7 @@
 {
   "name": "pain-radar",
   "displayName": "Pain Radar",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "For founders deciding which problem is worth solving. Pain Radar turns customer interview transcripts into a report you can act on: every pain ranked per company on five dimensions, every quote checked against the transcript, hypotheses with kill criteria, the next interviews, market signals and a final decision. Method: The Mom Test + Lean Startup.",
   "author": {
     "name": "zamoravm1"

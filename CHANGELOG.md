@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-12
+
+- Hypotheses can now be **killed**: 3+ companies weaken it and few support it.
+- README FAQ.
+
 ## 0.2.0 — 2026-12-12
 
 - For founders: the loop now starts with hypotheses (`hypothesis` command) and ends with a decision report (`decision.md`).

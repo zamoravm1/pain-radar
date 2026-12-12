@@ -214,7 +214,7 @@ function overview(){
       <div><b>${s.n_interviews}</b><span>interviews</span></div>
       <div><b>${s.n_companies}</b><span>companies, one vote each</span></div>
       <div><b>${r.length}</b><span>pains with evidence</span></div>
-      <div><b>${hyps.filter(h => h.status==="supported").length}<span style="font-size:24px;color:var(--mute)">/${hyps.length}</span></b><span>hypotheses supported</span></div>
+      <div><b>${hyps.filter(h => h.status==="supported").length}<span style="font-size:24px;color:var(--mute)"> · ${hyps.filter(h => h.status==="killed").length}</span></b><span>hypotheses supported · killed</span></div>
     </div>
     <div class="loop">${["Hypotheses","Interviews","Pain cards","Radar","Gaps, next round","Decide"].map((x,i) => `<div class="${i===4?"on":""}"><b>0${i+1}</b>${x}</div>`).join("")}</div>
   </div></div>
@@ -279,13 +279,13 @@ function painsTab(){
 function hypTab(){
   const hs = KB.hypotheses;
   const body = hs.length ? hs.map(h => { const s = DATA.hypotheses[h.id];
-    const st = {supported:"v-strong",open:"v-dig",weakened:"v-park"}[s.status];
+    const st = {supported:"v-strong",open:"v-dig",weakened:"v-thin",killed:"v-park"}[s.status];
     return `<div class="tile" style="margin-bottom:16px"><div class="hyp"><div><div class="tag">${h.id} · ${esc(h.kind||"problem")}</div><h3>${esc(h.statement)}</h3>${h.kill_if ? `<p style="margin:6px 0 0;color:var(--mute)">Kill if: ${esc(h.kill_if)}</p>` : ""}</div>
       <div><span class="chip ${st}">${s.status}</span><div class="tally">${Array.from({length:s.supports},() => '<i style="background:var(--green)"></i>').join("")}${Array.from({length:s.weakens},() => '<i style="background:var(--red)"></i>').join("")}</div><div class="tag" style="margin-top:6px">+${s.supports} / −${s.weakens} companies</div></div></div>
       ${h.evidence.map(e => { const i = KB.interviews.find(x => x.id===e.interview); return `<div class="ev"><span class="chip ${e.effect==="supports"?"v-strong":"v-park"}">${e.effect}</span><span>${esc(e.note||"")}</span></div>${e.quote ? quote(e.quote,i) : ""}`; }).join("")}</div>`; }).join("")
     : '<p class="empty">No hypotheses yet. Say “add a hypothesis: …” to start the loop.</p>';
   return `<div class="band alt"><div class="w"><div class="eyebrow"><b>04</b><span>Hypotheses</span></div><h2 class="t">What we believe, and what would kill it.</h2>
-  <p class="lead">Supported = ${W.thresholds.hypothesis_supported}+ companies support it and few weaken it. Counted per company, not per person.</p>${body}</div></div>`;
+  <p class="lead">Supported: ${W.thresholds.hypothesis_supported}+ companies support it and few weaken it. Killed: ${W.thresholds.hypothesis_supported}+ companies weaken it and few support it, so drop it. Weakened: the evidence leans against it. Counted per company, not per person.</p>${body}</div></div>`;
 }
 
 function nextTab(){

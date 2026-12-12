@@ -25,7 +25,7 @@ import sys
 import zipfile
 from xml.etree import ElementTree
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 STUDY = ".painradar"
 OUTPUT = "painradar-output"
 KB = os.path.join(STUDY, "radar.json")
@@ -576,6 +576,8 @@ def score(kb: dict, w: dict, flt=None) -> dict:
               and any(i["id"] == e["interview"] for i in its)}
         if len(sup) >= th["hypothesis_supported"] and len(wk) * 3 <= len(sup):
             status = "supported"
+        elif len(wk) >= th["hypothesis_supported"] and len(sup) * 3 <= len(wk):
+            status = "killed"
         elif len(wk) >= 2 and len(wk) >= len(sup):
             status = "weakened"
         else:
