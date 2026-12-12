@@ -124,6 +124,35 @@ and every batch) and `painradar-output/` (what people read).
   it falls back to the system font.
 - Market signals use your assistant's web search only when you ask for them.
 
+## FAQ
+
+**How many customer interviews do I need to validate a startup idea?**
+Patterns usually start to hold at around 40 interviews, run in rounds of 10
+to 15. Pain Radar counts one vote per company, and marks pains heard in fewer
+than three companies as thin.
+
+**How do I know if a problem is worth solving?**
+When it is costly, frequent, already worked around, shared by many, and
+someone already pays to fix it. Pain Radar scores each pain on those five
+dimensions and counts counter-evidence against it.
+
+**How is this different from asking an AI to summarise my interviews?**
+A summary counts mentions and can polish or invent quotes. Pain Radar checks
+every quote word for word against the transcript, counts one vote per
+company, separates unprompted pains from prompted ones, records
+counter-evidence, and keeps one study that grows round after round.
+
+**Does it work for B2C, marketplaces or internal ventures?**
+Yes. The five dimensions apply to any model; change the weights to fit yours.
+
+**Is my interview data private?**
+Yes. It runs on your computer or in your own Claude session, opens no network
+connection and collects no usage data.
+
+**Is it free?**
+Yes, under the Apache 2.0 license. You need Claude with code execution, or
+Claude Code, and Python 3.9 or newer.
+
 ## Method sources
 
 - [The Mom Test](https://www.momtestbook.com/), by Rob Fitzpatrick: how to ask
