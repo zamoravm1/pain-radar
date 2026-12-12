@@ -1,6 +1,6 @@
 # Pain Radar
 
-**For founders deciding which problem is worth solving.**
+**For founders deciding which problem is worth solving.** · [apchar.com](https://apchar.com)
 
 Pain Radar is a free plugin for Claude. You give it your customer interview
 transcripts. It gives you back a report you can act on: every pain ranked,
