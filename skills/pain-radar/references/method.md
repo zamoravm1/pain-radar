@@ -54,7 +54,7 @@ For each pain, the tool takes each company's strongest card, then scores 0, 1 or
 | Intensity | a cost stated, or intensity medium/high | a measured cost, a € figure, or high intensity with a cost |
 | Frequency | at least once in 3 months, or a frequency in words | 3+ times in 3 months, or routine |
 | Workaround | they describe what they do today | they spend money or FTE on it, or tried to change it |
-| Reach | weighted companies ≥ 15% of companies in view | ≥ 33% |
+| Reach | the pain is in ≥ 15% of the companies in view | ≥ 33% |
 | Payment | payment signal 2 on this pain | payment signal 3+ |
 
 "Some" needs one company. "Strong" needs at least 2 companies at that level: one company alone can never make a dimension strong (except payment, which is rare and decisive).

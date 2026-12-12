@@ -57,7 +57,7 @@ h2.t{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
 .stats div{padding:18px 18px 0 0}
 .stats b{display:block;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 .stats span{color:var(--mute);font-size:15px}
-.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px;border-radius:18px;overflow:hidden;background:var(--tile);border:1px solid var(--hair)}
+.loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:44px;border-radius:18px;overflow:hidden;background:var(--tile);border:1px solid var(--hair)}
 @media(max-width:760px){.loop{grid-template-columns:minmax(0,1fr)}}
 .loop div{padding:16px 18px;border-right:1px solid var(--hair);font-size:15px}
 .loop div:last-child{border-right:0}
@@ -216,7 +216,7 @@ function overview(){
       <div><b>${r.length}</b><span>pains with evidence</span></div>
       <div><b>${hyps.filter(h => h.status==="supported").length}<span style="font-size:24px;color:var(--mute)">/${hyps.length}</span></b><span>hypotheses supported</span></div>
     </div>
-    <div class="loop">${["Interview","Pain cards","Radar","Gaps","Next interviews"].map((x,i) => `<div class="${i===3?"on":""}"><b>0${i+1}</b>${x}</div>`).join("")}</div>
+    <div class="loop">${["Hypotheses","Interviews","Pain cards","Radar","Gaps, next round","Decide"].map((x,i) => `<div class="${i===4?"on":""}"><b>0${i+1}</b>${x}</div>`).join("")}</div>
   </div></div>
   <div class="band alt"><div class="w">
     <div class="eyebrow"><b>01</b><span>Top pains</span></div>
@@ -244,7 +244,7 @@ function radarTab(){
     <td data-l="Radar"><span class="dimrow">${DIMS.map(d => `<span title="${DLAB[d]}: ${x.dims[d]} of 2">${meter(x.dims[d])}<em>${DSH[d]}</em></span>`).join("")}</span></td>
     <td data-l="Score" class="num"><b>${x.score}</b><span class="scorebar"><i style="width:${Math.round(x.score/max*100)}%"></i></span></td><td data-l="Verdict">${verdict(x.verdict)}</td></tr>`).join("")}
   </tbody></table></div>
-  <p class="legend">${meter(2)} strong · ${meter(1)} some · ${meter(0)} none. Intensity: a cost stated (measured or in euros = strong). Frequency: times in the last 3 months (${W.thresholds.frequency_strong_count_3m}+ = strong). Workaround: what they do today (money spent or tried to change = strong). Reach: share of companies. Payment: payment signal on this pain (${W.thresholds.payment_strong}+ = strong). Strong needs ${W.thresholds.companies_for_level} companies; some needs one.</p>
+  <p class="legend">${meter(2)} strong · ${meter(1)} some · ${meter(0)} none. Intensity: a cost stated (measured or in euros = strong). Frequency: times in the last 3 months (${W.thresholds.frequency_strong_count_3m}+ = strong). Workaround: what they do today (money spent or tried to change = strong). Reach: share of companies in view that have the pain. Payment: payment signal on this pain (${W.thresholds.payment_strong}+ = strong). Strong needs ${W.thresholds.companies_for_level} companies; some needs one.</p>
   </div></div>`;
 }
 

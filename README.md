@@ -1,136 +1,138 @@
 # Pain Radar
 
-Pain Radar is a plugin for AI assistants (Claude first; it uses the open Agent
-Skills format, so the same skill runs in other assistants) that turns customer
-interviews into evidence about one question: **is this problem worth solving?**
+**For founders deciding which problem is worth solving.**
 
-You give it interview transcripts. It gives you back a radar page that shows
+Pain Radar is a free plugin for Claude. You give it your customer interview
+transcripts. It gives you back a report you can act on: every pain ranked,
+every quote checked against what people really said, and the next steps to
+close the gaps or move.
 
-- **which problems matter**, ranked with one vote per company, so one talkative
-  company cannot win;
-- **how strong the evidence is**: a problem people raised on their own, with a
-  real past episode, counts more than one we asked about or an opinion;
-- **five dimensions per problem**: intensity (what it costs), frequency, the
-  workaround they use today, reach across companies, and the payment signal;
-- **the proof**: every quote is checked word for word against its transcript
-  before it goes in;
-- **counter-evidence**: "we don't have that problem" lowers a pain instead of
-  being forgotten;
-- **your hypotheses**, each with a kill criterion, supported or weakened by
-  company;
-- **your next interviews**: who is missing and which questions close each gap.
+It is a base, not a black box. The method, the weights and the interview
+guide are plain files you can change, so you can build your own system on
+top of it.
 
-The study grows with every batch. Each batch is a round of the loop:
+## How it works
 
-```
-interview → pain cards → radar → gaps → next interviews → interview …
-```
+You run it in rounds until the evidence is strong enough to decide:
 
-Method: **The Mom Test** (ask about the last time it happened, never pitch) +
-**Lean Startup** (hypotheses with kill criteria, round after round) + a
-**company-weighted radar**.
+1. **Write your hypotheses.** What problem, for whom, and what would prove
+   you wrong.
+2. **Interview.** 30 minutes, Mom Test style: past facts, never your idea.
+3. **Pain cards.** Claude fills one card per pain per interview: the last
+   episode, its cost, how often, what they do today, and verbatim quotes,
+   each one checked against the transcript.
+4. **Radar.** Every pain scored on five dimensions (intensity, frequency,
+   workaround, reach, payment), one vote per company. A pain people raise on
+   their own, with a real episode, counts most. Counter-evidence counts
+   against it.
+5. **Report with gaps.** What is still weak, who to talk to next and what to
+   ask.
+6. **Next round.** Repeat. Patterns usually show after about 40 interviews.
+7. **Market signals.** Check the top pains against the outside world:
+   competitors, prices, funding, public complaints.
+8. **Decide.** A final report: persevere, narrow, pivot, dig deeper or stop,
+   with the one experiment to run next.
 
-Free, Apache 2.0. Runs where your files are, needs only Python's standard
-library, sends nothing anywhere.
+## What you get
 
-## Try it in 10 minutes
-
-1. Install it (below).
-2. Use your own transcripts (`.md`, `.txt`, `.docx`, `.pdf`), or the seven
-   sample interviews on AI visibility for B2B brands from the Pain Radar page
-   (made-up companies and people).
-3. Say: **"Build a pain radar from these interviews."**
-
-You get `pain-radar.html` to open in any browser, `radar.md` to paste into
-Notion or a doc, and `next-interviews.md` for the next round.
-
-No interviews yet? Say **"Help me plan my first interviews with Pain Radar."**
+- `pain-radar.html`: the report, with the ranking, pain cards, hypotheses and gaps.
+- `radar.md` and `decision.md`: editable reports to paste into Notion,
+  Google Docs or Word.
+- `next-interviews.md`: who to find and what to ask in the next round.
+- `market-signals.md`: the outside-world check, with sources.
 
 ## Install
 
-### Claude app or claude.ai — upload the skill (no GitHub, 2 minutes)
+**Claude app or claude.ai (2 minutes, no terminal)**
 
-1. In Claude, open **Settings → Capabilities** and check that **Code execution
-   and file creation** is on.
-2. Open **Customize → Skills**, click **+**, then **Create skill → Upload a
-   skill**.
-3. Choose `pain-radar.zip`.
-4. Start a new chat, attach your interviews and say "Build a pain radar from
-   these interviews."
+1. In Claude, open **Settings → Capabilities** and turn on **Code execution
+   and file creation**.
+2. Download [`pain-radar.zip`](https://github.com/zamoravm1/pain-radar/raw/main/dist/pain-radar.zip).
+3. Open **Customize → Skills**, click **+**, then **Create skill → Upload a
+   skill**, and choose the zip.
+4. Start a chat and say: *"Help me write the hypotheses for my study"* or
+   *"Build a pain radar from these interviews"*.
 
-In a chat, the study lives in Claude's sandbox. At the end Claude hands you
-the page and a `pain-radar-study.zip`. Next time, attach that zip with the new
-interviews and the radar continues from where it was.
+**Claude desktop app, as a plugin**
 
-On Team and Enterprise plans an owner may need to enable skills first.
+**Customize → Plugins → Add marketplace**, type `zamoravm1/pain-radar`, then
+add **Pain Radar**.
 
-### Claude desktop app, with a folder on your computer
+**Claude Code**
 
-Same upload as above. Then start a chat with your interviews folder connected:
-the study (`.painradar/`) and the page (`painradar-output/`) are saved in that
-folder and grow there.
+```sh
+/plugin marketplace add zamoravm1/pain-radar
+/plugin install pain-radar@pain-radar
+```
 
-### As a plugin, from GitHub (once the repository is published)
+**Other assistants**
 
-- Claude desktop app: **Plugins → Add → Add marketplace → Add from a
-  repository**, type `zamoravm1/pain-radar`, then add **Pain Radar**.
-- Claude Code:
-  ```sh
-  /plugin marketplace add zamoravm1/pain-radar
-  /plugin install pain-radar@pain-radar
-  ```
-
-### Other assistants
-
-The skill folder `skills/pain-radar/` follows the open Agent Skills format
-(`SKILL.md` + scripts + references). Assistants that run Python can use it as
-is. Microsoft 365 Copilot accepts a `SKILL.md` or skill zip as a personal
-skill; where scripts cannot run, the skill falls back to a by-hand radar
-marked "quotes not machine-checked".
+`skills/pain-radar/` follows the open Agent Skills format. Assistants that
+run Python use it as is. Where scripts can't run, the skill builds the radar
+by hand and marks it "quotes not machine-checked".
 
 ## What to say
 
-- "Build a pain radar from the interviews in this folder."
-- "Add these two calls to the radar."
-- "Add a hypothesis: teams will pay for actions that get them cited, not for
-  another score. Kill it if the next 3 budget owners prefer monitoring only."
-- "Who should I interview next?"
-- "Show me the radar for electronics companies only."
-- "Prompted pains should count less — change the weight to 0.3."
+- "Help me write the hypotheses for my study."
+- "Plan my first round of interviews."
+- "Build a pain radar from these interviews."
+- "Add these three calls to the radar."
+- "Who should I interview next, and what should I ask?"
+- "Check the market signals for the top pains."
+- "Show me the radar for B2B SaaS companies only."
+- "Write the final decision report."
+
+## Make it yours
+
+- **Your weights.** Change any number in your study's `.painradar/weights.json`,
+  then say "rebuild the radar".
+- **Your guide.** Rewrite `references/interview-guide.md` for your market.
+- **Your method.** Fork the repository and change how cards are filled or
+  pains are scored.
+- **Share what works and what doesn't.** Open an
+  [issue](https://github.com/zamoravm1/pain-radar/issues) with what you
+  changed and what it moved in a real study. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Your data, never.** Share changes with sample interviews only.
 
 ## Files
 
 ```
 skills/pain-radar/
-  SKILL.md                     the method and workflow
-  references/method.md         how a pain card is filled
-  references/batch-format.md   the batch file the tool checks
-  references/interview-guide.md  30-minute Mom Test guide
-  references/weights.json      default weights (each study keeps a copy)
-  scripts/radar_tool.py        init · context · check · merge · render
-  assets/radar-template.html   the radar page
+  SKILL.md                         the method and workflow
+  references/method.md             how a pain card is filled
+  references/batch-format.md       the batch file the tool checks
+  references/interview-guide.md    30-minute Mom Test guide
+  references/market-signals.md     how to check the top pains outside
+  references/decision.md           the final decision report
+  references/weights.json          default weights (each study keeps a copy)
+  scripts/radar_tool.py            init · hypothesis · context · check · merge · render
+  assets/radar-template.html       the report page
+dist/pain-radar.zip                the skill, ready to upload
 ```
 
 In your folder, Pain Radar writes only `.painradar/` (the study, with backups
-and every batch) and `painradar-output/` (what people read). Both get a
-`.gitignore`, because they hold names and people's words.
+and every batch) and `painradar-output/` (what people read).
 
 ## Privacy
 
 - Pain Radar runs on your computer or in your Claude session. The tool uses
   only Python's standard library and opens no network connection.
 - It collects no usage statistics and sends nothing anywhere.
-- Your study stays in your folder. `.painradar/` and `painradar-output/` get a
-  `.gitignore`, because they hold names and people's words.
-- The radar page loads one web font from Google Fonts when it is opened; with
-  no connection it falls back to the system font.
+- `.painradar/` and `painradar-output/` get a `.gitignore`, because they hold
+  names and people's words.
+- The report page loads one web font from Google Fonts when opened; offline
+  it falls back to the system font.
+- Market signals use your assistant's web search only when you ask for them.
 
-## Change it
+## Method sources
 
-Pain Radar is meant to be changed by the people who use it. Start with your
-study's `.painradar/weights.json`; see [CONTRIBUTING.md](CONTRIBUTING.md) to
-propose a change for everyone.
+- [The Mom Test](https://www.momtestbook.com/), by Rob Fitzpatrick: how to ask
+  questions people can't lie to you about.
+- [Lean Startup principles](https://theleanstartup.com/principles), by Eric Ries:
+  build, measure, learn, and validated learning.
+- [How to Talk to Users](https://www.youtube.com/watch?v=z1iF1c8w5Lg),
+  from Y Combinator's Startup School.
 
 ---
 
-Structure inspired by Product Weaver (Apache 2.0); see NOTICE.
+Apache 2.0. Structure inspired by Product Weaver (Apache 2.0); see NOTICE.

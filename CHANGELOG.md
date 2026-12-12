@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-12
+
+- For founders: the loop now starts with hypotheses (`hypothesis` command) and ends with a decision report (`decision.md`).
+- Market signals: a guide to check the top pains against competitors, prices, funding and public complaints, kept apart from the scores.
+- Reach is now the share of companies that have the pain, so it works on large studies.
+- The report page shows the six-step loop.
+- `dist/pain-radar.zip`: the skill, ready to upload to Claude.
+
 ## 0.1.1 — 2026-12-12
 
 - New radar page design: lighter, larger type, segmented navigation, one radar column, mobile layout.

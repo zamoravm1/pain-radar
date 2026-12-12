@@ -1,6 +1,6 @@
 # Contributing
 
-Pain Radar is meant to be changed by the people who use it.
+Pain Radar is meant to be changed by the founders who use it. Share what works and what doesn't: that is how the method gets better.
 
 ## Change the method for your study
 

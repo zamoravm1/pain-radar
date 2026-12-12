@@ -6,6 +6,7 @@ Commands (run from the root of the workspace):
   context  print the study as it is now, for the assistant
   merge    BATCH.json   check and fold a batch of interviews into the study (all or nothing)
   render   rebuild the outputs in painradar-output/
+  hypothesis --statement TEXT [--kill-if TEXT] [--kind problem|customer|payment|channel]
   check    BATCH.json   run every check of merge without writing
 
 Standard library only. Python 3.9+.
@@ -24,7 +25,7 @@ import sys
 import zipfile
 from xml.etree import ElementTree
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 STUDY = ".painradar"
 OUTPUT = "painradar-output"
 KB = os.path.join(STUDY, "radar.json")
@@ -171,6 +172,22 @@ def cmd_init(args) -> None:
     }
     save_kb(kb)
     print(f"ok: study '{args.project}' started in {STUDY}/ (weights in {STUDY}/weights.json, editable)")
+
+
+# ---------- hypotheses before the first interview ----------
+def cmd_hypothesis(args) -> None:
+    kb = load_kb()
+    if args.kind not in ("problem", "customer", "payment", "channel"):
+        raise RadarError("kind must be problem, customer, payment or channel")
+    if any(norm(h["statement"]) == norm(args.statement) for h in kb["hypotheses"]):
+        raise RadarError("that hypothesis already exists")
+    hid = next_id(kb["hypotheses"], "H")
+    kb["hypotheses"].append({"id": hid, "statement": args.statement, "kind": args.kind,
+                             "kill_if": args.kill_if or "", "created_round": kb["meta"].get("round", 0), "evidence": []})
+    save_kb(kb)
+    print(f"ok: {hid} added — {args.statement}")
+    if kb["interviews"]:
+        render(kb, load_weights())
 
 
 # ---------- context ----------
@@ -517,7 +534,7 @@ def score(kb: dict, w: dict, flt=None) -> dict:
         dims = {k: level_reached(v, need) for k, v in lv.items()}
         if len(best) < th["companies_for_level"]:  # one company alone shows "some", never "strong"
             dims = {k: min(v, 1) for k, v in dims.items()}
-        reach = net / n_comp
+        reach = len(best) / n_comp
         dims["reach"] = 2 if reach >= th["reach_strong"] else 1 if reach >= th["reach_some"] else 0
         mp = max(pay_by_c.values()) if pay_by_c else 0
         dims["payment"] = 2 if mp >= th["payment_strong"] else 1 if mp >= th["payment_some"] else 0
@@ -724,6 +741,11 @@ def main() -> None:
     c.add_argument("batch")
     c.set_defaults(fn=cmd_check)
     sub.add_parser("render").set_defaults(fn=cmd_render)
+    h = sub.add_parser("hypothesis")
+    h.add_argument("--statement", required=True)
+    h.add_argument("--kill-if", dest="kill_if")
+    h.add_argument("--kind", default="problem")
+    h.set_defaults(fn=cmd_hypothesis)
     args = ap.parse_args()
     try:
         args.fn(args)

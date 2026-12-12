@@ -1,6 +1,6 @@
 ---
 name: pain-radar
-description: Validate a startup or business problem from customer interviews with the Pain Radar method (Mom Test + Lean Startup). Turns interview transcripts or notes (md, txt, docx, pdf) into pain cards with verbatim quotes checked against the transcript, scores each pain per company on five dimensions (intensity, frequency, workaround, reach, payment), tracks hypotheses with kill criteria, and says who to interview next and what to ask. Use when someone shares discovery or customer interviews, one-to-one notes, or call transcripts and wants pains extracted, ranked or compared, a problem validated, a pain radar or pain register built or updated, hypotheses checked, or the next interviews planned; also to plan a first round of Mom Test interviews, or for "add these interviews to the radar", "rebuild the radar", "what should I do next".
+description: Validate a startup or business problem from customer interviews with the Pain Radar method (Mom Test + Lean Startup), for founders deciding which problem is worth solving. Turns interview transcripts or notes (md, txt, docx, pdf) into pain cards with verbatim quotes checked against the transcript, scores each pain per company on five dimensions (intensity, frequency, workaround, reach, payment), tracks hypotheses with kill criteria, and says who to interview next and what to ask. Use when someone shares discovery or customer interviews, one-to-one notes, or call transcripts and wants pains extracted, ranked or compared, a problem validated, a pain radar or pain register built or updated, hypotheses checked, or the next interviews planned; also to write hypotheses before interviewing, plan a round of Mom Test interviews, check market signals for the top pains, or write the final decision report; or for "add these interviews to the radar", "rebuild the radar", "what should I do next", "should we build this".
 ---
 
 # Pain Radar
@@ -9,10 +9,10 @@ description: Validate a startup or business problem from customer interviews wit
 
 A study is one file, `.painradar/radar.json`, that grows with every batch of interviews. Each run reads new transcripts, fills one **pain card** per problem per interview, and hands the batch to the tool. The tool checks every quote word for word against its transcript and refuses the whole batch if one does not match. Then it scores, and rebuilds the radar page.
 
-The point is not to count mentions. It is to answer, round after round: **is this problem costly, frequent, already being worked around, shared across companies and paid for?** And then: **who do we talk to next, and what do we ask?** That is the loop:
+The point is not to count mentions. It is to answer, round after round: **is this problem costly, frequent, already being worked around, shared across companies and paid for?** And then: **who do we talk to next, and what do we ask?** Until the team can decide. That is the loop:
 
 ```
-interview → pain cards → radar → gaps → next interviews → interview …
+hypotheses → interviews → pain cards → radar → gaps → next round … → market signals → decision
 ```
 
 ## Files
@@ -20,6 +20,8 @@ interview → pain cards → radar → gaps → next interviews → interview �
 - `references/method.md` — how to fill a card: emergence, evidence, the five dimensions, the payment signal, counter-evidence, hypotheses. **Read it once per session before your first extraction.**
 - `references/batch-format.md` — the batch file the tool takes, with a full example.
 - `references/interview-guide.md` — a 30-minute Mom Test guide, for planning interviews.
+- `references/market-signals.md` — how to check the top pains against the outside world.
+- `references/decision.md` — the final decision report.
 - `references/weights.json` — default weights. Each study keeps its own editable copy in `.painradar/weights.json`.
 - `scripts/radar_tool.py` — the tool. Python 3.9+, standard library only.
 
@@ -29,7 +31,7 @@ Run the tool from the root of the user's folder (the one holding the interviews)
 python3 <skill folder>/scripts/radar_tool.py <command>
 ```
 
-Write the full path every time; do not `cd` into the skill folder. Commands: `init --project NAME --goal "QUESTION"`, `context`, `check BATCH`, `merge BATCH`, `render`.
+Write the full path every time; do not `cd` into the skill folder. Commands: `init --project NAME --goal "QUESTION"`, `hypothesis --statement TEXT --kill-if TEXT --kind problem|customer|payment|channel`, `context`, `check BATCH`, `merge BATCH`, `render`.
 
 ## Pick the path
 
@@ -40,7 +42,7 @@ Look before you ask. Look in the user's folder and at attached files:
 | `.painradar/radar.json` and new transcripts | **Add a batch** (below) |
 | Transcripts, no study | Ask one question (what problem are you validating?), `init`, then **add a batch** |
 | A study, nothing new | Run `context`, then name the one next step from `painradar-output/next-interviews.md` |
-| Nothing | Plan a first round: ask who they want to learn from and what moment of their work to open with, then write `painradar-output/interview-guide.md` from `references/interview-guide.md` |
+| Nothing | **Start with hypotheses.** Ask what problem they believe exists, for whom, and what would prove them wrong. `init`, then add 1–3 hypotheses with `hypothesis`, each with a kill criterion. Then plan the first round: who to talk to and which moment of their work to open with; write `painradar-output/interview-guide.md` from `references/interview-guide.md`. Say that patterns usually need about 40 interviews over several rounds. |
 
 A transcript reads like a conversation or call notes. Skip `.painradar/`, `painradar-output/`, READMEs and code.
 
@@ -77,6 +79,14 @@ Never call a pain "validated". Say "strong signal", "dig deeper", "thin" (fewer 
 ## Hypotheses (the Lean part)
 
 When the user states a belief ("teams will pay for actions that get them cited, not for another score"), add it as a hypothesis in the next batch under `new_hypotheses`, with `kill_if`: what we would have to hear to drop it. If the study has none after the first batch, propose two or three from the strongest pains and ask the user to confirm them. Every later interview that touches a hypothesis records supports or weakens. Status is counted per company.
+
+## Market signals
+
+After a round, when the user asks ("check the market", "is anyone already selling this?"), follow `references/market-signals.md` for the top 3 pains and write `painradar-output/market-signals.md`. Use web search; cite every line. Market signals sit next to the radar and never change its scores.
+
+## Decide
+
+When the user asks for the final report or a decision, run `context`, read `painradar-output/radar.md`, `next-interviews.md` and `market-signals.md` if it exists, then write `painradar-output/decision.md` following `references/decision.md`. It is the editable report a team pastes into Notion or Docs. The decision is never stronger than the radar's verdicts. Under about 40 interviews, say the study is still early.
 
 ## Changing the method
 
