@@ -1,0 +1,38 @@
+{
+  "_readme": "Pain Radar weights. Copied into .painradar/weights.json when a study starts: edit that copy to change how your study scores, then run render. Every number here is a judgement, not a law — change it, and say why in your changelog.",
+  "emergence": {
+    "_why": "How the pain came up. Said before we asked anything weighs most (Mom Test: they care enough to bring it up).",
+    "spontaneous": 1.0,
+    "open_question": 0.7,
+    "prompted": 0.4
+  },
+  "evidence": {
+    "_why": "What backs it. A specific past episode beats a general statement, which beats hearsay or an opinion about the future.",
+    "episode": 1.0,
+    "general": 0.6,
+    "hearsay": 0.3,
+    "opinion": 0.2
+  },
+  "counter_penalty": 0.5,
+  "dimension_weights": {
+    "_why": "Each dimension scores 0, 1 or 2. Radar = sum of score x weight. With all weights 1 the radar runs 0-10.",
+    "intensity": 1,
+    "frequency": 1,
+    "workaround": 1,
+    "reach": 1,
+    "payment": 1
+  },
+  "thresholds": {
+    "frequency_strong_count_3m": 3,
+    "reach_strong": 0.33,
+    "reach_some": 0.15,
+    "payment_strong": 3,
+    "payment_some": 2,
+    "companies_for_level": 2,
+    "companies_for_verdict": 3,
+    "strong_net": 2.5,
+    "strong_radar": 7,
+    "hypothesis_supported": 3
+  },
+  "tie_margin": 0.10
+}

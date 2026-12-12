@@ -1,0 +1,21 @@
+{
+  "name": "pain-radar",
+  "displayName": "Pain Radar",
+  "version": "0.1.1",
+  "description": "Validate a problem from customer interviews. Pain Radar turns transcripts into pain cards with quotes checked word for word, scores each pain per company on five dimensions (intensity, frequency, workaround, reach, payment), tracks hypotheses with kill criteria, and tells you who to interview next and what to ask. Method: The Mom Test + Lean Startup.",
+  "author": {
+    "name": "zamoravm1"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "customer-discovery",
+    "problem-validation",
+    "mom-test",
+    "lean-startup",
+    "customer-interviews",
+    "pain-points",
+    "user-research",
+    "interview-analysis"
+  ],
+  "icon": "./assets/icon.png"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "pain-radar",
+  "interface": { "displayName": "Pain Radar" },
+  "plugins": [
+    { "name": "pain-radar", "source": { "source": "local", "path": "./" }, "policy": { "installation": "AVAILABLE" }, "category": "Productivity" }
+  ]
+}

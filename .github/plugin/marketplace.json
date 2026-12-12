@@ -1,0 +1,12 @@
+{
+  "name": "pain-radar",
+  "owner": { "name": "zamoravm1" },
+  "metadata": { "description": "Pain Radar: problem validation from customer interviews, for AI assistants." },
+  "plugins": [
+    {
+      "name": "pain-radar",
+      "source": "./",
+      "description": "Turn customer interviews into a company-weighted pain radar, with every quote checked against its transcript and the next interviews planned. Mom Test + Lean Startup."
+    }
+  ]
+}

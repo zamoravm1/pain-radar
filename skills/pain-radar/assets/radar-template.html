@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pain Radar</title>
+<meta name="claude:search" content="A Pain Radar study page: problems heard in customer interviews, ranked with one vote per company on five dimensions, with verbatim quotes, hypotheses with kill criteria and the next interviews to run. A customer discovery dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#111113);--tile:light-dark(#ffffff,#1c1c1e);
+  --ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--hair:light-dark(#e8e8ed,#2c2c2e);
+  --blue:light-dark(#0071e3,#2997ff);--blues:light-dark(#e8f1fc,#0b2540);
+  --green:light-dark(#1d7d3a,#30d158);--greens:light-dark(#e6f4ea,#0f2e19);
+  --amber:light-dark(#a35200,#ffb340);--ambers:light-dark(#fdf1e3,#33240b);
+  --red:light-dark(#c0362c,#ff6961);--reds:light-dark(#fbe9e7,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.022em;line-height:1.08;font-weight:600}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+.nav .w{display:flex;align-items:center;gap:16px;min-height:52px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;white-space:nowrap}
+.brand small{color:var(--mute);font-weight:400}
+.seg{display:flex;gap:2px;background:var(--alt);padding:3px;border-radius:999px;overflow-x:auto;margin-inline:auto;flex:0 1 auto;scrollbar-width:none}
+.nav label{flex:none}
+@media(max-width:700px){.seg{order:3;flex-basis:100%;margin:0}}
+.seg button{flex:none;font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:32px}
+.seg button[aria-selected=true]{background:var(--tile);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+select{font:inherit;font-size:14px;padding:7px 30px 7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;min-height:34px}
+</style>
+<nav class="nav"><div class="w">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><path d="M16 16 27 9" stroke="#0071e3" stroke-width="2.6" stroke-linecap="round"/><circle cx="22.5" cy="11.8" r="2.6" fill="#0071e3"/></svg>Pain Radar</div>
+  <div class="seg" role="tablist" id="nav"></div>
+  <label><span style="position:absolute;left:-9999px">View</span><select id="seg"></select></label>
+</div></nav>
+
+<style>
+main section{display:none}main section.on{display:block}
+.band{padding:64px 0}.band.alt{background:var(--alt)}
+.eyebrow{font-size:14px;color:var(--mute);font-weight:500;margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.eyebrow b{white-space:nowrap;color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(34px,5.4vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.04;max-width:900px}
+.sub{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:720px;margin:16px 0 0;line-height:1.45}
+h2.t{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:720px;margin:0 0 30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(45%,190px),1fr));gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.stats div{padding:18px 18px 0 0}
+.stats b{display:block;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:15px}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px;border-radius:18px;overflow:hidden;background:var(--tile);border:1px solid var(--hair)}
+@media(max-width:760px){.loop{grid-template-columns:minmax(0,1fr)}}
+.loop div{padding:16px 18px;border-right:1px solid var(--hair);font-size:15px}
+.loop div:last-child{border-right:0}
+.loop b{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-bottom:2px}
+.loop .on{background:var(--blues);color:var(--blue);font-weight:600}.loop .on b{color:var(--blue)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.tile{background:var(--tile);border-radius:22px;padding:26px;border:1px solid var(--hair)}
+.band.alt .tile{border-color:transparent}
+.tile h3{font-size:22px;margin:6px 0 12px}
+.tile .rk{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tile .why{color:var(--mute);font-size:15px;margin-top:12px}
+.pent{display:block;margin:0 auto 8px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--alt);color:var(--mute);white-space:nowrap}
+.band.alt .chip{background:var(--bg)}
+.v-strong{background:var(--greens)!important;color:var(--green)!important}.v-dig{background:var(--blues)!important;color:var(--blue)!important}
+.v-thin{background:var(--ambers)!important;color:var(--amber)!important}.v-park{background:var(--reds)!important;color:var(--red)!important}
+.mv{font-size:12px;font-weight:600;margin-left:6px}.up{color:var(--green)}.dn{color:var(--red)}.nw{color:var(--blue)}
+.next{display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:22px;padding:28px 30px}
+.next h3{font-size:24px;max-width:640px}
+.next p{margin:8px 0 0;opacity:.75;max-width:640px}
+.btn{font:inherit;font-size:16px;border:0;border-radius:999px;padding:11px 22px;background:var(--blue);color:#fff;cursor:pointer;min-height:44px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--blue);padding-inline:4px}
+.note{font-size:13px;color:var(--mute);margin-top:28px}
+</style>
+<main>
+<section id="s-overview"></section>
+<section id="s-radar"></section>
+<section id="s-pains"></section>
+<section id="s-hyp"></section>
+<section id="s-next"></section>
+<section id="s-int"></section>
+<section id="s-method"></section>
+</main>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;font-weight:500;color:var(--mute);text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:14px 10px;border-bottom:1px solid var(--hair);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--alt)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.meter{display:inline-flex;gap:2px;vertical-align:middle}
+.meter i{width:9px;height:14px;border-radius:2px;background:var(--hair)}
+.meter i.f{background:var(--blue)}
+.dimrow{display:inline-flex;gap:12px}.dimrow>span{display:inline-flex;flex-direction:column;align-items:center;gap:3px}.dimrow em{font-style:normal;font-size:11px;color:var(--mute)}
+.scorebar{display:block;height:4px;border-radius:2px;background:var(--hair);margin-top:6px;min-width:60px}
+.scorebar i{display:block;height:100%;border-radius:2px;background:var(--blue)}
+.pt{font-weight:600}.pt small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.legend{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.6}
+details.p{background:var(--tile);border-radius:22px;margin:14px 0;border:1px solid var(--hair)}
+details.p>summary{cursor:pointer;list-style:none;padding:20px 24px;display:flex;gap:18px;align-items:center}
+details.p>summary::-webkit-details-marker{display:none}
+details.p>summary h3{font-size:19px}
+details.p>summary p{margin:4px 0 0;color:var(--mute);font-size:15px}
+details.p .in{padding:0 24px 24px}
+.card{border-top:1px solid var(--hair);padding:20px 0}
+.card .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.card .who{font-weight:600}.card .who small{color:var(--mute);font-weight:400}
+.facts{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 18px;font-size:15px;margin:14px 0}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.facts dt{margin-top:6px}}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+blockquote{margin:10px 0;padding:0 0 0 16px;border-left:2px solid var(--blue);font-size:17px;line-height:1.45}
+blockquote footer{font-size:13px;color:var(--mute);margin-top:4px}
+.tag{font-size:12px;color:var(--mute);font-weight:500}
+.hyp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+@media(max-width:640px){.hyp{grid-template-columns:minmax(0,1fr)}}
+.tally{display:flex;gap:4px;margin-top:10px}
+.tally i{width:22px;height:8px;border-radius:4px}
+.ev{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-size:15px}
+.steps{counter-reset:n;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;background:var(--tile);border-radius:22px;padding:24px;border:1px solid var(--hair)}
+.step>b{font-size:34px;font-weight:600;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
+.step h3{font-size:20px;margin-bottom:10px}
+.step ul{margin:6px 0 0;padding-left:18px}.step li{margin:4px 0}
+.step .k{font-size:13px;color:var(--mute);margin-top:12px}
+.wbars{display:grid;gap:10px;margin-top:10px}
+.wbars div{display:grid;grid-template-columns:130px minmax(0,1fr) 36px;gap:12px;align-items:center;font-size:15px}
+.wbars i{display:block;height:8px;border-radius:4px;background:var(--blue)}
+.wbars span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.pay{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:700px){.pay{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pay div{background:var(--alt);border-radius:14px;padding:12px;font-size:13px;line-height:1.3;color:var(--mute)}
+.pay b{display:block;font-size:24px;color:var(--ink);font-weight:600}
+.pay div:nth-child(n+4){background:var(--blues)}.pay div:nth-child(n+4) b{color:var(--blue)}
+.empty{color:var(--mute)}
+footer.f{border-top:1px solid var(--hair);padding:22px 0 40px;font-size:12px;color:var(--mute)}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}table.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}table.stack td:empty{display:none}}
+</style>
+<footer class="f"><div class="w" id="foot"></div></footer>
+
+<script>
+{
+const DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KB = DATA.kb, PAINS = Object.fromEntries(KB.pains.map(p => [p.id, p])), COMPS = Object.fromEntries(KB.companies.map(c => [c.id, c]));
+const W = DATA.weights;
+const DIMS = ["intensity","frequency","workaround","reach","payment"];
+const DLAB = {intensity:"Intensity",frequency:"Frequency",workaround:"Workaround",reach:"Reach",payment:"Payment"};
+const DSH = {intensity:"Int.",frequency:"Freq.",workaround:"Work.",reach:"Reach",payment:"Pay"};
+const VCLS = {"strong signal":"v-strong","dig deeper":"v-dig","thin":"v-thin","park":"v-park"};
+const TABS = [["overview","Overview"],["radar","Radar"],["pains","Pain cards"],["hyp","Hypotheses"],["next","Next interviews"],["int","Interviews"],["method","Method"]];
+let seg = "all", tab = "overview";
+try { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h)) tab = h; } catch (_) {}
+
+const S = () => DATA.segments[seg];
+const ranked = () => Object.entries(S().pains).filter(([,r]) => r.companies > 0).sort((a,b) => a[1].rank-b[1].rank || b[1].score-a[1].score || a[0].localeCompare(b[0]));
+const meter = v => `<span class="meter" aria-label="${v} of 2"><i class="${v>=1?"f":""}"></i><i class="${v>=2?"f":""}"></i></span>`;
+const verdict = v => `<span class="chip ${VCLS[v]||""}">${esc(v)}</span>`;
+const plural = (n, a, b) => `${n} ${n===1?a:b}`;
+function move(pid){
+  if (seg !== "all") return "";
+  const last = KB.meta.last_ranks || {}, r = S().pains[pid];
+  if (!(pid in last)) return KB.meta.round > 1 ? '<span class="mv nw">New</span>' : "";
+  const d = last[pid] - r.rank;
+  return d > 0 ? `<span class="mv up">▲ ${d}</span>` : d < 0 ? `<span class="mv dn">▼ ${-d}</span>` : "";
+}
+function pentagon(dims, size){
+  const c = size/2, R = size/2 - (size > 100 ? 26 : 6);
+  const pt = (i,k) => { const a = -Math.PI/2 + i*2*Math.PI/5; return [c + R*k*Math.cos(a), c + R*k*Math.sin(a)]; };
+  const ring = k => DIMS.map((_,i) => pt(i,k).join(",")).join(" ");
+  const val = DIMS.map((d,i) => pt(i, Math.max(.06, dims[d]/2)).join(",")).join(" ");
+  const lab = size > 100 ? DIMS.map((d,i) => { const [x,y] = pt(i,1.28); return `<text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="currentColor">${DSH[d]}</text>`; }).join("") : "";
+  return `<svg class="pent" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+    <polygon points="${ring(1)}" fill="none" stroke="currentColor" stroke-opacity=".25"/><polygon points="${ring(.5)}" fill="none" stroke="currentColor" stroke-opacity=".15"/>
+    <polygon points="${val}" fill="#0071e3" fill-opacity=".16" stroke="#0071e3" stroke-width="1.8" stroke-linejoin="round"/>${lab}</svg>`;
+}
+const who = i => { const c = COMPS[i.company]||{}; return `${esc(i.person.name||"Anonymous")} <small>· ${esc(i.person.role||i.person.role_type)}, ${esc(c.name||"")}</small>`; };
+const quote = (q,i) => `<blockquote>${esc(q.text)}<footer>${esc(i.person.name||"")}, ${esc(COMPS[i.company]?.name||"")}${q.source && q.source!=="transcript" ? " · "+esc(q.source.replace(/_/g," ")) : ""}</footer></blockquote>`;
+function inSeg(i){
+  if (seg === "all") return true;
+  const [k,v] = seg.split(":"), c = COMPS[i.company]||{};
+  return k==="sector" ? c.sector===v : k==="size" ? c.size===v : i.person.role_type===v;
+}
+function why(pid, x){
+  const bits = [plural(x.companies,"company","companies")];
+  if (x.spontaneous) bits.push(`${x.spontaneous} raised it unprompted`);
+  if (x.episodes) bits.push(plural(x.episodes,"real episode","real episodes"));
+  if (x.payment_max >= 3) bits.push(`payment signal ${x.payment_max}/5`);
+  if (x.counter) bits.push(`${x.counter} contradict it`);
+  return bits.join(" · ");
+}
+
+function overview(){
+  const r = ranked(), s = S(), top = r[0], hyps = KB.hypotheses.map(h => DATA.hypotheses[h.id]);
+  const next = DATA.gaps[0];
+  const head = top ? `${esc(PAINS[top[0]].label)}.` : "No pains yet.";
+  return `<div class="band"><div class="w">
+    <div class="eyebrow"><b>Round ${KB.meta.round}</b><span>${esc(KB.meta.project)} · strongest signal so far</span></div>
+    <h1 class="big">${head}</h1>
+    <p class="sub">${KB.meta.goal ? esc(KB.meta.goal)+" " : ""}One vote per company. A problem people raise on their own, with a real past episode, counts most.</p>
+    <div class="stats">
+      <div><b>${s.n_interviews}</b><span>interviews</span></div>
+      <div><b>${s.n_companies}</b><span>companies, one vote each</span></div>
+      <div><b>${r.length}</b><span>pains with evidence</span></div>
+      <div><b>${hyps.filter(h => h.status==="supported").length}<span style="font-size:24px;color:var(--mute)">/${hyps.length}</span></b><span>hypotheses supported</span></div>
+    </div>
+    <div class="loop">${["Interview","Pain cards","Radar","Gaps","Next interviews"].map((x,i) => `<div class="${i===3?"on":""}"><b>0${i+1}</b>${x}</div>`).join("")}</div>
+  </div></div>
+  <div class="band alt"><div class="w">
+    <div class="eyebrow"><b>01</b><span>Top pains</span></div>
+    <h2 class="t">Where the evidence points.</h2>
+    <p class="lead">The three highest scores. Click a tile for its cards and quotes.</p>
+    <div class="tiles">${r.slice(0,3).map(([pid,x]) => `<div class="tile" role="button" tabindex="0" data-pain="${pid}" style="cursor:pointer">
+      ${pentagon(x.dims,190)}
+      <div class="rk">#${x.tie?"≈":""}${x.rank} · ${pid}${move(pid)}</div><h3>${esc(PAINS[pid].label)}</h3>
+      <div class="chips">${verdict(x.verdict)}<span class="chip">radar ${x.radar}/${x.radar_max}</span><span class="chip">score ${x.score}</span></div>
+      <div class="why">${why(pid,x)}</div></div>`).join("")}</div>
+  </div></div>
+  ${next ? `<div class="band"><div class="w"><div class="next"><div><h3>Next: close the biggest gap on “${esc(next.label)}”.</h3><p>${next.who[0] ? "Find "+esc(next.who[0])+". " : ""}${next.questions[0] ? "Ask: "+esc(next.questions[0]) : ""}</p></div><button class="btn" data-go="next">See the plan</button></div>
+  <p class="note">This page holds interviewees' names and their words. Decide who can see it before you share it.</p></div></div>` : ""}`;
+}
+
+function radarTab(){
+  const r = ranked(), max = r.length ? r[0][1].score : 1;
+  return `<div class="band"><div class="w">
+  <div class="eyebrow"><b>02</b><span>Radar</span></div><h2 class="t">Every pain, ranked.</h2>
+  <p class="lead">Score = weighted companies × (0.5 + 0.5 × radar ÷ 10). Weighted companies takes each company's strongest card, then subtracts ${W.counter_penalty} for each company that contradicts it. Scores within ${Math.round(W.tie_margin*100)}% tie (≈).</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Rank</th><th>Pain</th><th class="num">Companies</th><th>Radar</th><th class="num">Score</th><th>Verdict</th></tr></thead><tbody>
+  ${r.map(([pid,x]) => `<tr class="click" data-pain="${pid}"><td data-l="Rank">${x.tie?"≈":""}${x.rank}${move(pid)}</td>
+    <td data-l="Pain" class="pt">${esc(PAINS[pid].label)}<small>${pid} · ${esc(PAINS[pid].cluster||"")}</small></td>
+    <td data-l="Companies" class="num">${x.companies}<small style="display:block;color:var(--mute)">${x.weighted} weighted</small></td>
+    <td data-l="Radar"><span class="dimrow">${DIMS.map(d => `<span title="${DLAB[d]}: ${x.dims[d]} of 2">${meter(x.dims[d])}<em>${DSH[d]}</em></span>`).join("")}</span></td>
+    <td data-l="Score" class="num"><b>${x.score}</b><span class="scorebar"><i style="width:${Math.round(x.score/max*100)}%"></i></span></td><td data-l="Verdict">${verdict(x.verdict)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="legend">${meter(2)} strong · ${meter(1)} some · ${meter(0)} none. Intensity: a cost stated (measured or in euros = strong). Frequency: times in the last 3 months (${W.thresholds.frequency_strong_count_3m}+ = strong). Workaround: what they do today (money spent or tried to change = strong). Reach: share of companies. Payment: payment signal on this pain (${W.thresholds.payment_strong}+ = strong). Strong needs ${W.thresholds.companies_for_level} companies; some needs one.</p>
+  </div></div>`;
+}
+
+function cardHTML(c,i){
+  const f = c.frequency||{}, cost = c.cost||{}, wa = c.workaround||{};
+  const rows = [
+    c.episode && ["Last episode", esc(c.episode)],
+    cost.text && ["Cost", esc(cost.text) + (cost.measured ? ' <span class="chip v-strong">measured</span>' : ' <span class="chip">estimated</span>')],
+    (f.count_3m!=null || f.text) && ["Frequency", (f.count_3m!=null ? f.count_3m+" in 3 months. " : "") + esc(f.text||"")],
+    wa.text && ["Today", esc(wa.text) + (wa.spend ? " · spend: "+esc(wa.spend) : "") + (wa.tried_to_change ? " · tried to change it" : "")],
+    c.trigger && ["Trigger", esc(c.trigger)],
+    c.went_well && ["When it went well", esc(c.went_well)]
+  ].filter(Boolean);
+  return `<div class="card"><div class="hd"><div class="who">${who(i)}</div><div class="chips"><span class="chip">${esc(c.emergence.replace("_"," "))}</span><span class="chip">${esc(c.evidence)}</span>${c.intensity && c.intensity!=="unknown" ? `<span class="chip">intensity ${esc(c.intensity)}</span>` : ""}</div></div>
+    ${rows.length ? `<dl class="facts">${rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
+    ${(c.quotes||[]).map(q => quote(q,i)).join("")}</div>`;
+}
+function painsTab(){
+  const ints = KB.interviews;
+  return `<div class="band alt"><div class="w"><div class="eyebrow"><b>03</b><span>Pain cards</span></div><h2 class="t">What people actually said.</h2>
+  <p class="lead">One card per pain per interview, filled from the transcript. Every quote was checked word for word against its transcript before it went in.</p>
+  ${ranked().map(([pid,x]) => {
+    const cards = ints.filter(inSeg).flatMap(i => i.cards.filter(c => c.pain===pid).map(c => [c,i]));
+    const counter = ints.filter(inSeg).flatMap(i => (i.counter||[]).filter(c => c.pain===pid).map(c => [c,i]));
+    return `<details class="p" id="p-${pid}"><summary>${pentagon(x.dims,64)}<div style="flex:1"><div class="tag">#${x.tie?"≈":""}${x.rank} · ${pid}</div><h3>${esc(PAINS[pid].label)}</h3><p>${esc(PAINS[pid].statement||"")}</p></div>${verdict(x.verdict)}</summary><div class="in">
+      ${cards.map(([c,i]) => cardHTML(c,i)).join("")}
+      ${counter.length ? `<div class="card"><div class="tag" style="color:var(--red)">Counter-evidence</div>${counter.map(([c,i]) => `${c.note ? `<p style="margin:10px 0 0">${esc(c.note)}</p>` : ""}${quote(c.quote,i)}`).join("")}</div>` : ""}
+    </div></details>`; }).join("")}
+  </div></div>`;
+}
+
+function hypTab(){
+  const hs = KB.hypotheses;
+  const body = hs.length ? hs.map(h => { const s = DATA.hypotheses[h.id];
+    const st = {supported:"v-strong",open:"v-dig",weakened:"v-park"}[s.status];
+    return `<div class="tile" style="margin-bottom:16px"><div class="hyp"><div><div class="tag">${h.id} · ${esc(h.kind||"problem")}</div><h3>${esc(h.statement)}</h3>${h.kill_if ? `<p style="margin:6px 0 0;color:var(--mute)">Kill if: ${esc(h.kill_if)}</p>` : ""}</div>
+      <div><span class="chip ${st}">${s.status}</span><div class="tally">${Array.from({length:s.supports},() => '<i style="background:var(--green)"></i>').join("")}${Array.from({length:s.weakens},() => '<i style="background:var(--red)"></i>').join("")}</div><div class="tag" style="margin-top:6px">+${s.supports} / −${s.weakens} companies</div></div></div>
+      ${h.evidence.map(e => { const i = KB.interviews.find(x => x.id===e.interview); return `<div class="ev"><span class="chip ${e.effect==="supports"?"v-strong":"v-park"}">${e.effect}</span><span>${esc(e.note||"")}</span></div>${e.quote ? quote(e.quote,i) : ""}`; }).join("")}</div>`; }).join("")
+    : '<p class="empty">No hypotheses yet. Say “add a hypothesis: …” to start the loop.</p>';
+  return `<div class="band alt"><div class="w"><div class="eyebrow"><b>04</b><span>Hypotheses</span></div><h2 class="t">What we believe, and what would kill it.</h2>
+  <p class="lead">Supported = ${W.thresholds.hypothesis_supported}+ companies support it and few weaken it. Counted per company, not per person.</p>${body}</div></div>`;
+}
+
+function nextTab(){
+  return `<div class="band"><div class="w"><div class="eyebrow"><b>05</b><span>Next interviews</span></div><h2 class="t">Close the loop.</h2>
+  <p class="lead">For each top pain: who is missing, and which past-facts questions close its weakest dimensions. Never pitch; ask about the last time it happened.</p>
+  <div class="steps">${DATA.gaps.map((g,n) => `<div class="step"><b>${String(n+1).padStart(2,"0")}</b><div>
+    <div class="chips" style="margin-bottom:8px">${verdict(g.verdict)}<span class="chip">${g.pain}</span></div><h3>${esc(g.label)}</h3>
+    ${g.who.length ? `<div class="tag">Who to find</div><ul>${g.who.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+    ${g.questions.length ? `<div class="tag" style="margin-top:12px">Ask</div><ul>${g.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul>` : `<p class="k">Every dimension is strong. Next: a commitment test (a pilot, a paid trial, an intro to the budget owner).</p>`}
+    </div></div>`).join("") || '<p class="empty">Nothing yet.</p>'}</div></div></div>`;
+}
+
+function intTab(){
+  const ints = KB.interviews.filter(inSeg);
+  return `<div class="band"><div class="w"><div class="eyebrow"><b>06</b><span>Interviews</span></div><h2 class="t">${plural(ints.length,"interview","interviews")}.</h2>
+  <p class="lead">Top problems at the start and at the end show what changed once the person talked it through.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>Company</th><th>Top problems, start → end</th><th>Payment</th><th>Next step</th></tr></thead><tbody>
+  ${ints.map(i => { const c = COMPS[i.company]||{}, p = i.payment; return `<tr>
+    <td data-l="Who" class="pt">${esc(i.person.name||"")}<small>${esc(i.person.role||"")} · ${i.id}, round ${i.round}</small></td>
+    <td data-l="Company" class="pt">${esc(c.name)}<small>${esc(c.sector||"")}${c.size ? " · "+esc(c.size) : ""}</small></td>
+    <td data-l="Problems">${(i.top_problems_start||[]).map(esc).join("; ")||"—"}<small style="display:block;color:var(--mute)">→ ${(i.top_problems_end||[]).map(esc).join("; ")||"—"}</small></td>
+    <td data-l="Payment">${p ? `<b>${p.signal}</b><span style="color:var(--mute)">/5</span><small style="display:block;color:var(--mute)">${esc(p.role_in_decision||"")}</small>` : "—"}</td>
+    <td data-l="Next step">${esc(i.next_step?.response || "—")}</td></tr>`; }).join("")}
+  </tbody></table></div></div></div>`;
+}
+
+function methodTab(){
+  const bars = o => Object.entries(o).filter(([k]) => k[0] !== "_").map(([k,v]) => `<div><span>${esc(k.replace("_"," "))}</span><span><i style="width:${v*100}%"></i></span><span>${v}</span></div>`).join("");
+  return `<div class="band"><div class="w"><div class="eyebrow"><b>07</b><span>Method</span></div><h2 class="t">The Mom Test, Lean Startup, and one vote per company.</h2>
+  <p class="lead">Opinions about the future are not evidence; the last time something happened is. Every round tests written hypotheses with a kill criterion. Five dimensions, one vote per company, so one talkative company cannot win.</p>
+  <div class="tiles"><div class="tile"><h3>How it came up</h3><div class="wbars">${bars(W.emergence)}</div></div><div class="tile"><h3>What backs it</h3><div class="wbars">${bars(W.evidence)}</div></div></div>
+  <div class="tile" style="margin-top:20px"><h3>Payment signal</h3><p style="margin:0;color:var(--mute)">Facts only. Never “how much would you pay?”</p>
+  <div class="pay">${[["0","nothing"],["1","says it matters"],["2","a budget or owner exists"],["3","already paid for a workaround"],["4","asked for a proposal"],["5","pilot, LOI or money"]].map(([n,t]) => `<div><b>${n}</b>${t}</div>`).join("")}</div></div>
+  <p class="note">The weights live in <code>.painradar/weights.json</code>. Change one, then say “rebuild the radar”.</p></div></div>`;
+}
+
+const VIEWS = {overview, radar:radarTab, pains:painsTab, hyp:hypTab, next:nextTab, int:intTab, method:methodTab};
+function go(t, pid){
+  tab = t; draw(); scrollTo(0,0);
+  try { history.replaceState(null, "", "#"+t); } catch (_) {}
+  if (pid){ const d = document.getElementById("p-"+pid); if (d){ d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); } }
+}
+function draw(){
+    $("#nav").innerHTML = TABS.map(([k,l]) => `<button role="tab" aria-selected="${k===tab}" data-t="${k}">${l}</button>`).join("");
+  TABS.forEach(([k]) => $("#s-"+k).classList.toggle("on", k===tab));
+  $("#s-"+tab).innerHTML = VIEWS[tab]();
+  $("#foot").textContent = `Pain Radar ${DATA.version} · round ${KB.meta.round} · ${KB.interviews.length} interviews · built ${DATA.built.slice(0,16).replace("T"," ")}`;
+}
+const groups = {};
+Object.entries(DATA.segments).forEach(([k,s]) => { (groups[s.kind||""] ||= []).push([k,s]); });
+$("#seg").innerHTML = Object.entries(groups).map(([g,list]) => g ? `<optgroup label="${esc(g)}">${list.map(([k,s]) => `<option value="${esc(k)}">${esc(s.label)} (${s.n_interviews})</option>`).join("")}</optgroup>` : list.map(([k,s]) => `<option value="${esc(k)}">${esc(s.label)}</option>`).join("")).join("");
+$("#seg").addEventListener("change", e => { seg = e.target.value; draw(); });
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.t); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-pain]"); if (t) return go("pains", t.dataset.pain);
+  const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go);
+});
+document.addEventListener("keydown", e => { const t = e.target.closest?.(".tile[data-pain]"); if (t && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); go("pains", t.dataset.pain); } });
+draw();
+}
+</script>
+</body>
+</html>
